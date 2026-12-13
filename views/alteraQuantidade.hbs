@@ -1,0 +1,15 @@
+<h1 class="mb-4">Alteração de Quantidade Disponível</h1>
+
+<p><strong>Equipamento:</strong> {{equipamento.nome}}</p>
+
+<form action="/equipamento/quantidade" method="post">
+  <input type="hidden" name="id" value="{{equipamento._id}}">
+
+  <div class="mb-3">
+    <label for="quantidade_disponivel" class="form-label">Quantidade disponível</label>
+    <input type="number" class="form-control" id="quantidade_disponivel" name="quantidade_disponivel" min="0" value="{{equipamento.quantidade_disponivel}}" required>
+  </div>
+
+  <a href="/equipamento/detalhes/{{equipamento._id}}" class="btn btn-secondary">Voltar</a>
+  <button type="submit" class="btn btn-primary">Salvar</button>
+</form>
