@@ -2,15 +2,44 @@ const { Participante, Espaco, Reserva, sequelize } = require('../model/modelos.j
 const Equipamento = require('../model/equipamento.js');
 
 exports.get_tela_principal = async function (req, res) {
+  const equipamentos = await Equipamento.find(
+    {},
+    'nome categoria quantidade_disponivel',
+    { sort: { nome: 1 }, limit: 6 }
+  );
+
   const contexto = {
     titulo_pagina: 'Centro de Atividades',
-    equipamentos: []
+    equipamentos: equipamentos,
+    termo_pesquisa: '',
+    sem_equipamentos: equipamentos.length === 0,
+    sem_resultados: false
   };
   res.render('index', contexto);
 };
 
 exports.post_tela_principal = async function (req, res) {
-  res.redirect('/');
+  const termo = req.body.pesquisa ? req.body.pesquisa.trim() : '';
+
+  if (termo === '') {
+    res.redirect('/');
+    return;
+  }
+
+  const equipamentos = await Equipamento.find(
+    { $text: { $search: termo } },
+    'nome categoria quantidade_disponivel',
+    { sort: { nome: 1 }, limit: 6 }
+  );
+
+  const contexto = {
+    titulo_pagina: 'Resultados para "' + termo + '"',
+    equipamentos: equipamentos,
+    termo_pesquisa: termo,
+    sem_equipamentos: false,
+    sem_resultados: equipamentos.length === 0
+  };
+  res.render('index', contexto);
 };
 
 exports.povoamento = async function (req, res) {
@@ -107,7 +136,7 @@ exports.povoamento = async function (req, res) {
     }
   });
 
-  const eqTripé = await Equipamento.create({
+  const eqTripe = await Equipamento.create({
     nome: 'Tripé de Iluminação',
     categoria: 'VIDEO',
     quantidade_disponivel: 4,

@@ -1,3 +1,27 @@
 {{#if termo_pesquisa}}
-  <h1>Resultados para "{{termo_pesquisa}}"</h1>
+  <h1 class="mb-4">Resultados para "{{termo_pesquisa}}"</h1>
 {{/if}}
+
+{{#if sem_equipamentos}}
+  <p>Nenhum equipamento cadastrado.</p>
+{{/if}}
+
+{{#if sem_resultados}}
+  <p>Nenhum equipamento encontrado.</p>
+{{/if}}
+
+<div class="row">
+  {{#each equipamentos}}
+    <div class="col-md-4 mb-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{this.nome}}</h5>
+          <p class="card-text">Categoria: {{this.categoria}}</p>
+          <p class="card-text">Disponíveis: {{this.quantidade_disponivel}}</p>
+          <a href="/equipamento/detalhes/{{this._id}}" class="btn btn-outline-secondary">Detalhes</a>
+          <a href="/equipamento/reservar/{{this._id}}" class="btn btn-success">Reservar</a>
+        </div>
+      </div>
+    </div>
+  {{/each}}
+</div>
