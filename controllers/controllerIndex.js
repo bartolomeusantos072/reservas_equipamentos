@@ -211,8 +211,28 @@ exports.povoamento = async function (req, res) {
 };
 
 exports.dashboard = async function (req, res) {
+  const totalEquipamentos = await Equipamento.countDocuments({});
+  const indisponiveis = await Equipamento.countDocuments({ quantidade_disponivel: 0 });
+  const baixaDisponibilidade = await Equipamento.countDocuments({
+    quantidade_disponivel: { $gt: 0, $lt: 3 }
+  });
+  const altaDisponibilidade = await Equipamento.countDocuments({
+    quantidade_disponivel: { $gte: 3 }
+  });
+
+  const qtdAudio = await Equipamento.countDocuments({ categoria: 'AUDIO' });
+  const qtdVideo = await Equipamento.countDocuments({ categoria: 'VIDEO' });
+  const qtdInformatica = await Equipamento.countDocuments({ categoria: 'INFORMATICA' });
+
   const contexto = {
-    titulo_pagina: 'Dashboard de Equipamentos'
+    titulo_pagina: 'Dashboard de Equipamentos',
+    totalEquipamentos: totalEquipamentos,
+    indisponiveis: indisponiveis,
+    baixaDisponibilidade: baixaDisponibilidade,
+    altaDisponibilidade: altaDisponibilidade,
+    qtdAudio: qtdAudio,
+    qtdVideo: qtdVideo,
+    qtdInformatica: qtdInformatica
   };
   res.render('dashboard', contexto);
 };
