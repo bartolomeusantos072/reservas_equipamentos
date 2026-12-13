@@ -4,6 +4,8 @@
 <p><strong>Categoria:</strong> {{equipamento.categoria}}</p>
 <p><strong>Disponibilidade:</strong> {{equipamento.quantidade_disponivel}}</p>
 
+<hr>
+
 {{#if indisponivel}}
   <p>Equipamento indisponível para reserva.</p>
   <a href="/" class="btn btn-secondary">Voltar</a>
@@ -34,12 +36,14 @@
       <label for="espaco_id" class="form-label">Espaço</label>
       <select class="form-select" id="espaco_id" name="espaco_id" required>
         {{#each espacos}}
-          <option value="{{this.id}}">{{this.nome}}</option>
+          <option value="{{this.id}}">{{this.nome}} — {{this.localizacao}}</option>
         {{/each}}
       </select>
     </div>
 
-    <a href="/" class="btn btn-secondary">Voltar</a>
-    <button type="submit" class="btn btn-success">Confirmar reserva</button>
+    <div class="d-flex gap-2">
+      <a href="/" class="btn btn-secondary">Voltar</a>
+      <button type="submit" class="btn btn-success">Confirmar reserva</button>
+    </div>
   </form>
 {{/if}}

@@ -10,6 +10,8 @@
     <input type="number" class="form-control" id="quantidade_disponivel" name="quantidade_disponivel" min="0" value="{{equipamento.quantidade_disponivel}}" required>
   </div>
 
-  <a href="/equipamento/detalhes/{{equipamento._id}}" class="btn btn-secondary">Voltar</a>
-  <button type="submit" class="btn btn-primary">Salvar</button>
+  <div class="d-flex gap-2">
+    <a href="/equipamento/detalhes/{{equipamento._id}}" class="btn btn-secondary">Voltar</a>
+    <button type="submit" class="btn btn-primary">Salvar</button>
+  </div>
 </form>

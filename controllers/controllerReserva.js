@@ -5,8 +5,12 @@ function formatarDataBR(dataValor) {
   if (!dataValor) {
     return '';
   }
+  if (dataValor instanceof Date) {
+    return dataValor.toLocaleDateString('pt-BR');
+  }
   const texto = String(dataValor);
-  const partes = texto.split('-');
+  const apenasData = texto.split('T')[0];
+  const partes = apenasData.split('-');
   if (partes.length === 3) {
     return new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2])).toLocaleDateString('pt-BR');
   }
@@ -16,7 +20,7 @@ function formatarDataBR(dataValor) {
 exports.gerenciamento = async function (req, res) {
   const reservasDb = await Reserva.findAll({
     include: [Participante, Espaco],
-    order: [['id', 'ASC']]
+    order: [['id', 'DESC']]
   });
 
   const reservasFormatadas = [];
@@ -25,13 +29,15 @@ exports.gerenciamento = async function (req, res) {
     const equipamento = await Equipamento.findById(r.equipamento_mongodb_id, 'nome');
     reservasFormatadas.push({
       id: r.id,
+      dataReservaFormatada: formatarDataBR(r.criada_em),
       participanteNome: r.Participante ? r.Participante.nome : '',
-      equipamentoNome: equipamento ? equipamento.nome : r.equipamento_mongodb_id,
       espacoNome: r.Espaco ? r.Espaco.nome : '',
+      equipamentoNome: equipamento ? equipamento.nome : r.equipamento_mongodb_id,
       dataUsoFormatada: formatarDataBR(r.data_uso),
       periodo: r.periodo,
       quantidade: r.quantidade,
-      status: r.status
+      status: r.status,
+      ultimaAtualizacaoFormatada: formatarDataBR(r.atualizada_em)
     });
   }
 
@@ -54,6 +60,7 @@ exports.gerenciamento = async function (req, res) {
   const contexto = {
     titulo_pagina: 'Gerenciamento de Reservas',
     reservas: reservasFormatadas,
+    semReservas: reservasFormatadas.length === 0,
     contagemPorEspaco: contagemPorEspaco
   };
   res.render('gerenciamentoReservas', contexto);

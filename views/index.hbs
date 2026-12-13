@@ -3,23 +3,25 @@
 {{/if}}
 
 {{#if sem_equipamentos}}
-  <p>Nenhum equipamento cadastrado.</p>
+  <p class="fst-italic">Nenhum equipamento cadastrado.</p>
 {{/if}}
 
 {{#if sem_resultados}}
-  <p>Nenhum equipamento encontrado.</p>
+  <p class="fst-italic">Nenhum equipamento encontrado.</p>
 {{/if}}
 
 <div class="row">
   {{#each equipamentos}}
     <div class="col-md-4 mb-4">
-      <div class="card">
+      <div class="card h-100">
         <div class="card-body">
           <h5 class="card-title">{{this.nome}}</h5>
-          <p class="card-text">Categoria: {{this.categoria}}</p>
+          <p class="card-text mb-1">Categoria: {{this.categoria}}</p>
           <p class="card-text">Disponíveis: {{this.quantidade_disponivel}}</p>
-          <a href="/equipamento/detalhes/{{this._id}}" class="btn btn-outline-secondary">Detalhes</a>
-          <a href="/equipamento/reservar/{{this._id}}" class="btn btn-success">Reservar</a>
+        </div>
+        <div class="card-footer bg-white border-top-0 d-flex justify-content-end gap-2">
+          <a href="/equipamento/detalhes/{{this._id}}" class="btn btn-sm btn-outline-secondary">Detalhes</a>
+          <a href="/equipamento/reservar/{{this._id}}" class="btn btn-sm btn-success">Reservar</a>
         </div>
       </div>
     </div>
