@@ -1,7 +1,6 @@
 var express = require('express');
 var router = express.Router();
-
-const controllerReserva = require('../controllers/controllerReserva');
+var controllerReserva = require('../controller/controllerReserva.js');
 
 router.get('/', controllerReserva.gerenciamento);
 router.post('/status', controllerReserva.altera_status);
