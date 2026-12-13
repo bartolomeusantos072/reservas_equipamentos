@@ -1,0 +1,54 @@
+<h1 class="mb-4">Gerenciamento de Reservas</h1>
+
+<h2 class="h5 mt-4">Reservas Cadastradas</h2>
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Participante</th>
+        <th>Equipamento</th>
+        <th>Espaço</th>
+        <th>Data de uso</th>
+        <th>Período</th>
+        <th>Quantidade</th>
+        <th>Status</th>
+        <th>Alterar status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each reservas}}
+        <tr>
+          <td>{{this.id}}</td>
+          <td>{{this.participanteNome}}</td>
+          <td>{{this.equipamentoNome}}</td>
+          <td>{{this.espacoNome}}</td>
+          <td>{{this.dataUsoFormatada}}</td>
+          <td>{{this.periodo}}</td>
+          <td>{{this.quantidade}}</td>
+          <td>{{this.status}}</td>
+          <td>
+            <form action="/reserva/status" method="post" class="d-flex gap-2">
+              <input type="hidden" name="reserva_id" value="{{this.id}}">
+              <select name="status" class="form-select form-select-sm">
+                <option value="PENDENTE">PENDENTE</option>
+                <option value="CONFIRMADA">CONFIRMADA</option>
+                <option value="CANCELADA">CANCELADA</option>
+              </select>
+              <button type="submit" class="btn btn-sm btn-primary">Salvar</button>
+            </form>
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>
+
+<h2 class="h5 mt-4">Quantidade de Reservas por Espaço</h2>
+<ul>
+  {{#each contagemPorEspaco}}
+    <li>{{this.nome}}: {{this.totalReservas}}</li>
+  {{/each}}
+</ul>
+
+<a href="/" class="btn btn-secondary mt-3">Voltar</a>
