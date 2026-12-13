@@ -41,7 +41,6 @@ exports.detalhes = async function (req, res, next) {
       return next(createError(404, 'Equipamento não encontrado.'));
     }
 
-    // transforma o objeto "detalhes" em uma lista de pares chave/valor para a view
     const listaDetalhes = [];
     const detalhes = equipamento.detalhes || {};
     Object.keys(detalhes).forEach(function (chave) {
@@ -80,7 +79,6 @@ exports.altera_quantidade_post = async function (req, res, next) {
   try {
     const id = req.body.id;
 
-    // atualiza apenas o campo quantidade_disponivel (runValidators aplica o mínimo 0 do modelo)
     await Equipamento.updateOne(
       { _id: id },
       { quantidade_disponivel: Number(req.body.quantidade_disponivel) },
@@ -117,7 +115,6 @@ exports.reservar_post = async function (req, res, next) {
   try {
     const equipamento = await Equipamento.findById(req.body.equipamento_id, 'nome');
     const espaco = await Espaco.findByPk(Number(req.body.espaco_id));
-    // simula o usuário autenticado: participante localizado pelo e-mail usado no povoamento
     const participante = await Participante.findOne({
       where: { email: 'ana.martins@centro.edu.br' }
     });

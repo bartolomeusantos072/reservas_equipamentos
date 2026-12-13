@@ -45,7 +45,6 @@ Reserva.init(
         quantidade: { type: DataTypes.INTEGER, allowNull: false },
         status: { type: DataTypes.STRING, allowNull: false, defaultValue: 'PENDENTE' },
         equipamento_mongodb_id: { type: DataTypes.STRING, allowNull: false },
-        // as chaves estrangeiras (participante_id e espaco_id) são criadas pelos relacionamentos abaixo
     },
     {
         sequelize,
