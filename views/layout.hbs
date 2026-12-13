@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>{{titulo_pagina}}</title>
+    <link rel="stylesheet" href="/stylesheets/bootstrap/css/bootstrap.min.css">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-light">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="/">Centro de Atividades</a>
+        <div class="navbar-nav me-auto">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/povoamento">Povoamento inicial</a>
+          <a class="nav-link" href="/dashboard">Dashboard</a>
+          <a class="nav-link" href="/reserva">Reservas</a>
+        </div>
+        <form class="d-flex" action="/" method="post">
+          <input class="form-control me-2" type="search" name="pesquisa" placeholder="Nome do equipamento" value="{{termo_pesquisa}}">
+          <button class="btn btn-outline-success" type="submit" name="btn_pesquisar" value="pesquisar">Pesquisar</button>
+        </form>
+      </div>
+    </nav>
+    <div class="container mt-4">
+      {{{body}}}
+    </div>
+    <script src="/javascripts/bootstrap/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
